@@ -1,82 +1,75 @@
-# Lightweight React Template for KAVIA
+# Notes Frontend (Ocean Professional)
 
-This project provides a minimal React template with a clean, modern UI and minimal dependencies.
+A modern single-page notes application with a left sidebar and main editor/viewer. Styled using the Ocean Professional theme (primary #2563EB, secondary/success #F59E0B, error #EF4444, light background).
 
 ## Features
 
-- **Lightweight**: No heavy UI frameworks - uses only vanilla CSS and React
-- **Modern UI**: Clean, responsive design with KAVIA brand styling
-- **Fast**: Minimal dependencies for quick loading times
-- **Simple**: Easy to understand and modify
+- Single-page layout
+  - Sidebar: search/filter and list notes (title + updated time)
+  - Main: edit/view selected note (title + body)
+- CRUD operations:
+  - Create new note
+  - Edit title/body (plain text)
+  - Auto-save on typing pause and explicit Save button
+  - Delete note with confirmation
+- Connection to backend via REST
+  - GET /notes, POST /notes, PUT /notes/:id, DELETE /notes/:id
+  - Backend-first; falls back to localStorage if backend not reachable
+- URL persistence
+  - Selected note id stored in query param ?note=<id>
+- Responsive design, subtle shadows, rounded corners, gradient header
+- Toast notifications for success/errors
 
-## Getting Started
+## Environment Variables
 
-In the project directory, you can run:
+The API base URL is derived in this order:
+1. `REACT_APP_API_BASE`
+2. `REACT_APP_BACKEND_URL`
+3. default `http://localhost:3001`
 
-### `npm start`
-
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-### `npm test`
-
-Launches the test runner in interactive watch mode.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-## Customization
-
-### Colors
-
-The main brand colors are defined as CSS variables in `src/App.css`:
-
-```css
-:root {
-  --kavia-orange: #E87A41;
-  --kavia-dark: #1A1A1A;
-  --text-color: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --border-color: rgba(255, 255, 255, 0.1);
-}
+Copy `.env.example` to `.env` and adjust:
+```
+REACT_APP_API_BASE=http://localhost:3001
+REACT_APP_BACKEND_URL=
+REACT_APP_FRONTEND_URL=http://localhost:3000
 ```
 
-### Components
+## Running Locally
 
-This template uses pure HTML/CSS components instead of a UI framework. You can find component styles in `src/App.css`. 
+1. Install dependencies:
+   ```
+   npm install
+   ```
+2. Start the app:
+   ```
+   npm start
+   ```
+   App runs at http://localhost:3000
 
-Common components include:
-- Buttons (`.btn`, `.btn-large`)
-- Container (`.container`)
-- Navigation (`.navbar`)
-- Typography (`.title`, `.subtitle`, `.description`)
+3. Backend (optional but recommended): ensure an Express server exposes:
+   - GET `/notes`
+   - POST `/notes`
+   - PUT `/notes/:id`
+   - DELETE `/notes/:id`
 
-## Learn More
+If the backend is not running, the UI still works using localStorage.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Code Structure
 
-### Code Splitting
+- `src/api/client.js` — API client with backend-first logic and local fallback
+- `src/NotesApp.js` — Main SPA (sidebar + editor + toasts)
+- `src/ocean.css` — Theme and component styles
+- `src/App.js` — Renders NotesApp
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Tests
 
-### Analyzing the Bundle Size
+Default CRA tests are included. You can run:
+```
+npm test
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Build
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+npm run build
+```
